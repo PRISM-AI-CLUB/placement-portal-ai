@@ -1,0 +1,120 @@
+/* =========================================================
+   RESPONSIVE.CSS
+   Mobile-first overrides. The mobile nav panel styles below
+   are ready to go — .navbar-toggle should add "nav-open" to
+   .nav-links when tapped. If the menu doesn't open on a phone
+   width, check the click listener in js/app.js first.
+   ========================================================= */
+
+@media (max-width: 1024px) {
+  .hero-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .recruiter-grid { grid-template-columns: repeat(3, 1fr); }
+  .drive-grid,
+  .story-grid,
+  .company-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .dashboard-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-sidebar {
+    position: static;
+  }
+
+  .detail-grid,
+  .profile-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --nav-height: 68px;
+  }
+
+  .nav-links {
+    position: fixed;
+    top: var(--nav-height);
+    left: 0;
+    right: 0;
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    padding: var(--space-3) var(--space-5) var(--space-5);
+    transform: translateY(-12px);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform var(--transition-base), opacity var(--transition-base);
+  }
+
+  .nav-links.nav-open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .nav-links a {
+    width: 100%;
+    padding: var(--space-3) 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .navbar-toggle {
+    display: flex;
+  }
+
+  .hero h1 { font-size: var(--fs-3xl); }
+
+  .hero-cta {
+    flex-direction: column;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .recruiter-grid { grid-template-columns: repeat(2, 1fr); }
+  .drive-grid,
+  .story-grid,
+  .company-grid,
+  .bookmark-grid { grid-template-columns: 1fr; }
+
+  .stats-card-row { grid-template-columns: repeat(2, 1fr); }
+
+  .form-grid { grid-template-columns: 1fr; }
+
+  .footer-grid { grid-template-columns: 1fr; gap: var(--space-5); }
+
+  .footer-bottom { flex-direction: column; gap: var(--space-2); }
+
+  .profile-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+  }
+}
+
+@media (max-width: 480px) {
+  .container { padding: 0 var(--space-4); }
+
+  .hero { padding: var(--space-7) 0 var(--space-6); }
+
+  .stats-grid,
+  .stats-card-row { grid-template-columns: 1fr 1fr; }
+
+  #toastContainer {
+    left: var(--space-4);
+    right: var(--space-4);
+  }
+
+  .toast { min-width: 0; }
+}

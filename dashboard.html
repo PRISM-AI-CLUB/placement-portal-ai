@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard · Placement Portal AI</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">P</span>
+        Placement Portal AI
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="companies.html">Companies</a>
+        <a href="dashboard.html" aria-current="page">Dashboard</a>
+        <a href="profile.html">Profile</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" onclick="toggleTheme()" aria-pressed="false" aria-label="Toggle dark mode">🌙</button>
+        <button class="icon-btn">🔔</button>
+        <a href="apply.html" class="btn btn-primary">Apply Now</a>
+        <button class="navbar-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section" id="dashboardRoot">
+      <div class="container">
+        <div class="section-heading" style="margin-bottom: var(--space-5);">
+          <span class="eyebrow">Welcome back</span>
+          <h2 id="sidebarName">Loading dashboard…</h2>
+        </div>
+
+        <!-- Bug: markup uses "stat-card" but dashboard.css styles
+             ".stats-card" — see README > Known Bugs > Incorrect CSS Class -->
+        <div class="stats-card-row" id="statsRow"></div>
+
+        <div class="dashboard-layout">
+          <aside class="dashboard-sidebar">
+            <div class="sidebar-avatar"></div>
+            <div class="student-name" id="sidebarNameSmall"></div>
+            <div class="student-branch" id="sidebarBranch"></div>
+            <nav class="sidebar-nav">
+              <a href="#applied" class="active">Applied Companies</a>
+              <a href="#interviews">Interview Schedule</a>
+              <a href="#bookmarks">Bookmarks</a>
+              <a href="#activity">Recent Activity</a>
+              <a href="#notifications">Notifications</a>
+            </nav>
+          </aside>
+
+          <div>
+            <div class="dashboard-panel" id="applied">
+              <div class="dashboard-panel-head">
+                <h3>Applied companies</h3>
+                <a href="companies.html" class="btn-ghost">Browse more &rarr;</a>
+              </div>
+              <div id="appliedList"></div>
+            </div>
+
+            <div class="dashboard-panel" id="interviews">
+              <div class="dashboard-panel-head">
+                <h3>Upcoming interviews</h3>
+              </div>
+              <div id="interviewList"></div>
+            </div>
+
+            <div class="dashboard-panel" id="bookmarks">
+              <div class="dashboard-panel-head">
+                <h3>Bookmarked drives</h3>
+              </div>
+              <div class="bookmark-grid" id="bookmarksGrid"></div>
+            </div>
+
+            <div class="dashboard-panel" id="notifications">
+              <div class="dashboard-panel-head">
+                <h3>Notifications</h3>
+              </div>
+              <div id="notificationsPanel"></div>
+            </div>
+
+            <div class="dashboard-panel" id="activity">
+              <div class="dashboard-panel-head">
+                <h3>Recent activity</h3>
+              </div>
+              <div id="activityList"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>&copy; <span id="currentYear"></span> Placement Portal AI.</span>
+        <span><a href="profile.html">Update your profile &rarr;</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toastContainer" aria-live="polite"></div>
+
+  <script src="js/theme.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/notifications.js"></script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAQ · Placement Portal AI</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">P</span>
+        Placement Portal AI
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="companies.html">Companies</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="profile.html">Profile</a>
+        <a href="faq.html" aria-current="page">FAQ</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" onclick="toggleTheme()" aria-pressed="false" aria-label="Toggle dark mode">🌙</button>
+        <button class="icon-btn">🔔</button>
+        <a href="apply.html" class="btn btn-primary">Apply Now</a>
+        <button class="navbar-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="page-header">
+      <div class="container">
+        <div class="breadcrumbs"><a href="index.html">Home</a> / FAQ</div>
+        <h1>Frequently asked questions</h1>
+        <p>Everything students usually ask the placement cell during drive season.</p>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="container">
+        <div class="faq-list">
+          <div class="faq-item" data-open="false">
+            <button class="faq-question">Do I need to apply separately on the company's own site?<span class="icon">+</span></button>
+            <div class="faq-answer">No — applying through Placement Portal AI is enough. The placement cell shares your application with each recruiter directly.</div>
+          </div>
+          <div class="faq-item" data-open="false">
+            <button class="faq-question">Can I apply if I have an active backlog?<span class="icon">+</span></button>
+            <div class="faq-answer">It depends on the company. Check the eligibility section on each company's details page — some drives explicitly allow backlogs, most don't.</div>
+          </div>
+          <div class="faq-item" data-open="false">
+            <button class="faq-question">How do I know if I've been shortlisted?<span class="icon">+</span></button>
+            <div class="faq-answer">Shortlist updates show up on your dashboard's Applied Companies panel and as a notification in the bell menu.</div>
+          </div>
+          <div class="faq-item" data-open="false">
+            <button class="faq-question">Can I edit my application after submitting it?<span class="icon">+</span></button>
+            <div class="faq-answer">Not directly. Email the placement cell from the Contact page with your name and the company name, and they'll update it manually.</div>
+          </div>
+          <div class="faq-item" data-open="false">
+            <button class="faq-question">What happens if I miss a drive's deadline?<span class="icon">+</span></button>
+            <div class="faq-answer">Deadlines are firm — late applications aren't accepted. Bookmark drives early so you don't lose track of the date.</div>
+          </div>
+          <div class="faq-item" data-open="false">
+            <button class="faq-question">Is there a limit to how many companies I can apply to?<span class="icon">+</span></button>
+            <div class="faq-answer">No limit, but some companies restrict re-applying within the same season if you're rejected in an earlier round.</div>
+          </div>
+          <div class="faq-item" data-open="false">
+            <button class="faq-question">Who do I contact for a technical issue with the portal?<span class="icon">+</span></button>
+            <div class="faq-answer">Use the Contact page, or open an issue on this repository's GitHub tracker if you're a student contributor fixing a bug during the workshop.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>&copy; <span id="currentYear"></span> Placement Portal AI.</span>
+        <span><a href="contact.html">Still have a question?</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toastContainer" aria-live="polite"></div>
+
+  <script src="js/theme.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/notifications.js"></script>
+</body>
+</html>

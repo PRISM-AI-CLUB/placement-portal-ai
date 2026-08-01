@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Placement Portal AI · Campus Placements, Simplified</title>
+  <meta name="description" content="Track drives, apply to companies and manage your placement season in one place." />
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">P</span>
+        Placement Portal AI
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="companies.html">Companies</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="profile.html">Profile</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" onclick="toggleTheme()" aria-pressed="false" aria-label="Toggle dark mode">🌙</button>
+        <button class="icon-btn">🔔</button>
+        <a href="apply.html" class="btn btn-primary">Apply Now</a>
+        <button class="navbar-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero ------------------------------------------------------------- -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div>
+          <span class="hero-ticker fade-in-up"><span class="dot"></span> Placement Season 2026-27 is live</span>
+          <h1 class="fade-in-up delay-1">Your placement season, <span>organised</span> for once.</h1>
+          <p class="lead fade-in-up delay-2">
+            Every drive, deadline and interview slot from your college's placement cell —
+            in one dashboard instead of six different WhatsApp groups.
+          </p>
+          <div class="hero-cta fade-in-up delay-3">
+            <a href="companies.html" class="btn btn-primary" id="primaryCta">Explore Drives</a>
+            <a href="dashboard.html" class="btn btn-secondary">View Dashboard</a>
+          </div>
+          <div class="hero-search glass-card fade-in-up delay-4">
+            <input type="text" placeholder="Search companies, roles or locations…" aria-label="Search companies" />
+            <button class="btn btn-primary">Search</button>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="glass-card hero-card fade-in-up delay-2">
+            <span class="badge badge-open">Drive live now</span>
+            <h3 style="margin-top:12px;">Meridian Payments</h3>
+            <p style="color:var(--color-muted); font-size:var(--fs-sm);">Software Engineer - I · Bengaluru</p>
+            <div class="stat-row">
+              <div>
+                <strong>₹14 LPA</strong>
+                <span>Package</span>
+              </div>
+              <div>
+                <strong>6</strong>
+                <span>Openings</span>
+              </div>
+              <div>
+                <strong>29 Aug</strong>
+                <span>Drive date</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats -------------------------------------------------------------- -->
+    <section class="stats-band">
+      <div class="container stats-grid">
+        <div class="stat-item">
+          <div class="num"><span data-count-to="184" data-suffix="+">0</span></div>
+          <div class="label">Partner companies</div>
+        </div>
+        <div class="stat-item">
+          <div class="num"><span data-count-to="2400" data-suffix="+">0</span></div>
+          <div class="label">Students placed</div>
+        </div>
+        <div class="stat-item">
+          <div class="num">₹<span data-count-to="14">0</span> LPA</div>
+          <div class="label">Highest package</div>
+        </div>
+        <div class="stat-item">
+          <div class="num"><span data-count-to="92" data-suffix="%">0</span></div>
+          <div class="label">Placement rate</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Top recruiters -------------------------------------------------------- -->
+    <section class="section reveal">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Trusted by</span>
+          <h2>Top recruiters on campus</h2>
+          <p>A mix of product companies, fintechs and core engineering firms visit every season.</p>
+        </div>
+        <div class="recruiter-grid" id="topRecruiters">
+          <!-- Rendered by js/companies.js from data/companies.json -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Latest drives -------------------------------------------------------- -->
+    <section class="section reveal" style="background: var(--color-paper-dim);">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Open right now</span>
+          <h2>Latest drives</h2>
+          <p>Applications close fast during placement season — don't wait on these.</p>
+        </div>
+        <div class="drive-grid" id="latestDrives">
+          <!-- Rendered by js/companies.js from data/companies.json -->
+        </div>
+        <div style="text-align:center; margin-top: var(--space-6);">
+          <a href="companies.html" class="btn btn-secondary">View all companies</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Success stories -------------------------------------------------------- -->
+    <section class="section reveal">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Class of 2026</span>
+          <h2>Success stories</h2>
+          <p>A few students who went from "just applied" to "just joined" this season.</p>
+        </div>
+        <div class="story-grid">
+          <div class="story-card">
+            <p class="story-quote">"I tracked every drive from one dashboard instead of five WhatsApp groups. Genuinely saved my placement season."</p>
+            <div class="story-person">
+              <span class="story-avatar">RS</span>
+              <div>
+                <strong>Rhea Sinha</strong>
+                <span>Placed at NimbusStack</span>
+              </div>
+            </div>
+          </div>
+          <div class="story-card">
+            <p class="story-quote">"The eligibility filters told me instantly which drives I qualified for. No more reading PDFs at midnight."</p>
+            <div class="story-person">
+              <span class="story-avatar">AK</span>
+              <div>
+                <strong>Arjun Kapoor</strong>
+                <span>Placed at Lattice Cloud</span>
+              </div>
+            </div>
+          </div>
+          <div class="story-card">
+            <p class="story-quote">"Bookmarking drives and checking my dashboard between classes made the whole process feel manageable."</p>
+            <div class="story-person">
+              <span class="story-avatar">SP</span>
+              <div>
+                <strong>Sana Patil</strong>
+                <span>Placed at Verdant Fintech</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ preview -------------------------------------------------------- -->
+    <section class="section reveal" style="background: var(--color-paper-dim);">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Good to know</span>
+          <h2>Frequently asked questions</h2>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item" data-open="false">
+            <button class="faq-question">
+              Do I need to apply separately on the company's own site?
+              <span class="icon">+</span>
+            </button>
+            <div class="faq-answer">
+              No — applying through Placement Portal AI is enough. The placement cell shares your
+              application with each recruiter directly, so a separate application isn't required.
+            </div>
+          </div>
+          <div class="faq-item" data-open="false">
+            <button class="faq-question">
+              Can I apply if I have an active backlog?
+              <span class="icon">+</span>
+            </button>
+            <div class="faq-answer">
+              It depends on the company. Each drive lists whether backlogs are allowed under its
+              eligibility section on the company details page — check there before applying.
+            </div>
+          </div>
+          <div class="faq-item" data-open="false">
+            <button class="faq-question">
+              How do I know if I've been shortlisted?
+              <span class="icon">+</span>
+            </button>
+            <div class="faq-answer">
+              Shortlist updates appear on your dashboard's Applied Companies panel and as a
+              notification. Interview schedules show up under Upcoming Interviews once confirmed.
+            </div>
+          </div>
+        </div>
+        <div style="text-align:center; margin-top: var(--space-6);">
+          <a href="faq.html" class="btn btn-secondary">See all FAQs</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand" style="color:#fff;">
+            <span class="brand-mark">P</span>
+            Placement Portal AI
+          </a>
+          <p>Built by the campus placement cell to make one placement season a little less chaotic than the last.</p>
+        </div>
+        <div>
+          <h4>Product</h4>
+          <ul>
+            <li><a href="companies.html">Companies</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="apply.html">Apply</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Support</h4>
+          <ul>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="#" id="primaryCta">Register now</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Placement cell</h4>
+          <ul>
+            <li>placements@college.edu</li>
+            <li>+91 80 4000 1234</li>
+            <li>Block C, Career Centre</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span id="currentYear"></span> Placement Portal AI. Built for the GitHub Copilot workshop.</span>
+        <span>Made with HTML, CSS &amp; vanilla JS.</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toastContainer" aria-live="polite"></div>
+
+  <script src="js/theme.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/companies.js"></script>
+  <script src="js/notifications.js"></script>
+</body>
+</html>

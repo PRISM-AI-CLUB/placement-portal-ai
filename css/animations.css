@@ -1,0 +1,86 @@
+/* =========================================================
+   ANIMATIONS.CSS
+   Keyframes + utility classes.
+
+   Hover/entrance micro-interactions below are wired up already.
+   Scroll-triggered reveals are NOT: sections in index.html carry a
+   `.reveal` class but nothing currently adds `.reveal-visible` to
+   them on scroll. That's part of the "Animations" sprint task —
+   see README > Sprint Tasks.
+   ========================================================= */
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes toastOut {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(12px); }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.fade-in-up.delay-1 { animation-delay: 0.08s; }
+.fade-in-up.delay-2 { animation-delay: 0.16s; }
+.fade-in-up.delay-3 { animation-delay: 0.24s; }
+.fade-in-up.delay-4 { animation-delay: 0.32s; }
+
+.hero-ticker .dot {
+  animation: pulseDot 1.8s ease-in-out infinite;
+}
+
+.hero-visual {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.spinner {
+  animation: spin 0.7s linear infinite;
+}
+
+.toast {
+  animation: toastIn 0.28s ease both;
+}
+
+.toast.closing {
+  animation: toastOut 0.22s ease both;
+}
+
+/* Scroll-reveal target state — sections start hidden, students add the
+   IntersectionObserver logic in app.js that appends this class. */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}

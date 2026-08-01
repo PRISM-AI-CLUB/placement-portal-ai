@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Profile · Placement Portal AI</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">P</span>
+        Placement Portal AI
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="companies.html">Companies</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="profile.html" aria-current="page">Profile</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" onclick="toggleTheme()" aria-pressed="false" aria-label="Toggle dark mode">🌙</button>
+        <button class="icon-btn">🔔</button>
+        <a href="apply.html" class="btn btn-primary">Apply Now</a>
+        <button class="navbar-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section" id="profileRoot">
+      <div class="container">
+        <div class="profile-header">
+          <div class="profile-header-main">
+            <div class="profile-avatar"></div>
+            <div>
+              <h1 id="profileName">Loading profile…</h1>
+              <p class="meta" id="profileMeta"></p>
+              <p class="meta"><span id="profileEmail"></span> · <span id="profilePhone"></span></p>
+            </div>
+          </div>
+          <button class="btn btn-secondary" id="editProfileBtn">Edit profile</button>
+        </div>
+
+        <div class="profile-grid">
+          <div>
+            <div class="detail-block">
+              <h3>Skills</h3>
+              <div id="skillsContainer" class="editable-field"></div>
+              <form id="addSkillForm" class="add-skill-row">
+                <input type="text" id="newSkillInput" placeholder="Add a skill, e.g. React" aria-label="Add a skill" />
+                <button type="submit" class="btn btn-primary">Add</button>
+              </form>
+            </div>
+
+            <div class="detail-block">
+              <h3>Projects</h3>
+              <div id="projectsList"></div>
+            </div>
+
+            <div class="detail-block">
+              <h3>Resume</h3>
+              <label class="upload-box" for="profileResumeUpload">
+                <span>Click to upload your resume (PDF)</span>
+                <input type="file" id="profileResumeUpload" accept="application/pdf" />
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <div class="detail-block">
+              <h3>Education</h3>
+              <ul class="timeline-edu" id="educationList"></ul>
+            </div>
+
+            <div class="detail-block">
+              <h3>Certificates</h3>
+              <div id="certificatesList"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>&copy; <span id="currentYear"></span> Placement Portal AI.</span>
+        <span><a href="dashboard.html">&larr; Back to dashboard</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toastContainer" aria-live="polite"></div>
+
+  <script src="js/theme.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/profile.js"></script>
+  <script src="js/notifications.js"></script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact · Placement Portal AI</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">P</span>
+        Placement Portal AI
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="companies.html">Companies</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="profile.html">Profile</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html" aria-current="page">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" onclick="toggleTheme()" aria-pressed="false" aria-label="Toggle dark mode">🌙</button>
+        <button class="icon-btn">🔔</button>
+        <a href="apply.html" class="btn btn-primary">Apply Now</a>
+        <button class="navbar-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="page-header">
+      <div class="container">
+        <div class="breadcrumbs"><a href="index.html">Home</a> / Contact</div>
+        <h1>Get in touch</h1>
+        <p>Questions about a drive, an application, or the portal itself — the placement cell reads every message.</p>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="container detail-grid">
+        <div class="detail-block">
+          <h3>Send a message</h3>
+          <form id="contactForm">
+            <div class="form-group">
+              <label for="contactName">Your name</label>
+              <input type="text" id="contactName" placeholder="Full name" />
+            </div>
+            <div class="form-group">
+              <label for="contactEmail">Email</label>
+              <input type="email" id="contactEmail" placeholder="you@college.edu" />
+            </div>
+            <div class="form-group">
+              <label for="contactMessage">Message</label>
+              <textarea id="contactMessage" rows="5" placeholder="How can we help?"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Send message</button>
+          </form>
+        </div>
+
+        <div>
+          <div class="detail-block">
+            <h3>Placement cell</h3>
+            <ul class="info-list">
+              <li><span>Email</span><span>placements@college.edu</span></li>
+              <li><span>Phone</span><span>+91 80 4000 1234</span></li>
+              <li><span>Office</span><span>Block C, Career Centre</span></li>
+              <li><span>Hours</span><span>Mon–Fri, 9am–5pm</span></li>
+            </ul>
+          </div>
+          <div class="detail-block">
+            <h3>Response time</h3>
+            <p style="color: var(--color-muted); font-size: var(--fs-sm);">
+              Most queries are answered within one working day. During active drive weeks,
+              please check the FAQ page first — most questions are already answered there.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>&copy; <span id="currentYear"></span> Placement Portal AI.</span>
+        <span><a href="faq.html">Check the FAQ &rarr;</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toastContainer" aria-live="polite"></div>
+
+  <script src="js/theme.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/notifications.js"></script>
+  <script>
+    document.getElementById("contactForm")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (typeof showToast === "function") {
+        showToast("Message sent to the placement cell", "success");
+      }
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>

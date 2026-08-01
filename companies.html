@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Companies · Placement Portal AI</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">P</span>
+        Placement Portal AI
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="companies.html" aria-current="page">Companies</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="profile.html">Profile</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" onclick="toggleTheme()" aria-pressed="false" aria-label="Toggle dark mode">🌙</button>
+        <button class="icon-btn">🔔</button>
+        <a href="apply.html" class="btn btn-primary">Apply Now</a>
+        <button class="navbar-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="page-header">
+      <div class="container">
+        <div class="breadcrumbs"><a href="index.html">Home</a> / Companies</div>
+        <h1>All companies &amp; drives</h1>
+        <p>Search, filter and sort every drive open to your branch this season.</p>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="container">
+        <div class="toolbar">
+          <div class="search-field">
+            <span aria-hidden="true">🔍</span>
+            <input type="text" id="searchInput" placeholder="Search by company, role or location…" aria-label="Search companies" />
+          </div>
+
+          <select class="filter-select" id="filterBranch" aria-label="Filter by branch">
+            <option value="all">All branches</option>
+            <option value="CSE">CSE</option>
+            <option value="IT">IT</option>
+            <option value="ECE">ECE</option>
+            <option value="EEE">EEE</option>
+            <option value="Mech">Mech</option>
+            <option value="Civil">Civil</option>
+            <option value="Design">Design</option>
+          </select>
+
+          <select class="filter-select" id="filterLocation" aria-label="Filter by location">
+            <option value="all">All locations</option>
+            <option value="Bengaluru">Bengaluru</option>
+            <option value="Hyderabad">Hyderabad</option>
+            <option value="Mumbai">Mumbai</option>
+            <option value="Pune">Pune</option>
+            <option value="Chennai">Chennai</option>
+            <option value="Gurugram">Gurugram</option>
+            <option value="Noida">Noida</option>
+            <option value="Vadodara">Vadodara</option>
+            <option value="Remote">Remote</option>
+          </select>
+
+          <select class="filter-select" id="filterMode" aria-label="Filter by work mode">
+            <option value="all">Any mode</option>
+            <option value="On-site">On-site</option>
+            <option value="Hybrid">Hybrid</option>
+            <option value="Remote">Remote</option>
+          </select>
+
+          <select class="filter-select" id="sortBy" aria-label="Sort companies">
+            <option value="default">Sort: Recommended</option>
+            <option value="package-desc">Sort: Package (high to low)</option>
+            <option value="deadline-asc">Sort: Deadline (soonest)</option>
+          </select>
+        </div>
+
+        <p class="result-count" id="resultCount">Loading drives…</p>
+
+        <div class="spinner" id="loadingSpinner"></div>
+
+        <div class="company-grid" id="companyGrid"></div>
+
+        <div class="empty-state" id="emptyState" hidden>
+          <h3>No companies match those filters</h3>
+          <p>Try clearing a filter or searching a different keyword.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>&copy; <span id="currentYear"></span> Placement Portal AI.</span>
+        <span><a href="contact.html">Need help? Contact the placement cell.</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toastContainer" aria-live="polite"></div>
+
+  <script src="js/theme.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/companies.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/notifications.js"></script>
+</body>
+</html>
