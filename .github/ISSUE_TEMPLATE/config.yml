@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Sprint task list
+    url: https://github.com/your-org/placement-portal-ai/blob/main/README.md#sprint-tasks
+    about: See README.md for the full list of missing features and known bugs before opening a new issue.
