@@ -12,7 +12,8 @@
    input) so obviously malformed addresses are rejected.
    ========================================================= */
 
-const EMAIL_PATTERN = /^[^@\s]+@[^@\s]+$/;
+// Require a dot in the domain part and allow common TLD-like endings.
+const EMAIL_PATTERN = /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/;
 const PHONE_PATTERN = /^[6-9]\d{9}$/;
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -46,7 +47,8 @@ function validateForm(form) {
     isValid = false;
   }
 
-  if (!EMAIL_PATTERN.test(email.value)) {
+  const emailVal = email.value.trim();
+  if (!EMAIL_PATTERN.test(emailVal)) {
     setFieldError(email, "Enter a valid college or personal email address.");
     isValid = false;
   }

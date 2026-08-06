@@ -38,13 +38,16 @@ async function init() {
 
   if (!isCompaniesPage && !isDetailPage && !isLandingPage) return;
 
+  const spinner = document.getElementById("loadingSpinner");
   try {
+    if (isCompaniesPage && spinner) spinner.hidden = false;
     const response = await fetch(COMPANIES_DATA_URL);
     if (!response.ok) throw new Error(`Failed to load companies: ${response.status}`);
     allCompanies = await response.json();
   } catch (err) {
     console.error(err);
     renderLoadError();
+    if (isCompaniesPage && spinner) spinner.hidden = true;
     return;
   }
 
@@ -60,6 +63,8 @@ async function init() {
     // NOTE: bookmark handlers exist below but aren't wired up yet —
     // this is the "Bookmark Button Does Nothing" bug. Call
     // attachBookmarkHandlers() once you're ready to fix it.
+    attachBookmarkHandlers();
+    if (spinner) spinner.hidden = true;
   }
 
   if (isDetailPage) {
@@ -70,8 +75,11 @@ async function init() {
 
 /** Builds the (currently broken) path to a company's logo file. */
 function getLogoPath(company) {
-  // Bug: should be `assets/logos/...` to match the real folder name.
-  return company.logo.replace("assets/logos/", "assets/Logo/");
+  // Ensure the logo path uses the lowercase `assets/logos/` folder so
+  // it works on case-sensitive hosts like GitHub Pages. Be tolerant
+  // of either capitalization in the source data.
+  if (!company || !company.logo) return "";
+  return company.logo.replace(/assets\/logo\//i, "assets/logos/");
 }
 
 function formatPackage(lpa) {
@@ -157,6 +165,9 @@ function renderCompanyGrid(companies) {
 
   if (emptyState) emptyState.hidden = true;
 
+  // Read current bookmarks so we can mark active ones in the grid.
+  const stored = JSON.parse(localStorage.getItem("ppai-bookmarks") || "[]");
+
   grid.innerHTML = companies
     .map(
       (c) => `
@@ -165,7 +176,7 @@ function renderCompanyGrid(companies) {
           <div class="company-logo">
             <img src="${getLogoPath(c)}" alt="${c.name} logo" width="30" height="30" />
           </div>
-          <button class="bookmark-btn" data-id="${c.id}" aria-label="Bookmark ${c.name}" aria-pressed="false">
+          <button class="bookmark-btn ${stored.includes(String(c.id)) ? 'active' : ''}" data-id="${c.id}" aria-label="Bookmark ${c.name}" aria-pressed="${stored.includes(String(c.id))}">
             &#9733;
           </button>
         </div>
@@ -184,6 +195,10 @@ function renderCompanyGrid(companies) {
       </article>`
     )
     .join("");
+
+  // Ensure interactive handlers are attached immediately after render.
+  attachBookmarkHandlers();
+  attachApplyHandlers();
 }
 
 /**
@@ -197,13 +212,10 @@ function applyFilters() {
   const mode = document.getElementById("filterMode")?.value || "all";
 
   const filtered = allCompanies.filter((c) => {
-    // Bug: none of the selected filter values are actually checked
-    // against the company record below, so every company always
-    // passes and the grid never narrows. Compare `branch` against
-    // c.eligibility.branches, `location` against c.location, and
-    // `mode` against c.mode — falling back to "show everything" only
-    // when a dropdown is set to "all".
-    return true;
+    const branchOk = branch === "all" || (c.eligibility && Array.isArray(c.eligibility.branches) && c.eligibility.branches.includes(branch));
+    const locationOk = location === "all" || (c.location && c.location === location);
+    const modeOk = mode === "all" || (c.mode && c.mode === mode);
+    return branchOk && locationOk && modeOk;
   });
 
   renderCompanyGrid(filtered);
@@ -301,9 +313,10 @@ function renderCompanyDetail(companies) {
  * nothing anywhere in the app.
  */
 function attachApplyHandlers() {
-  document.querySelectorAll(".apply-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
+  document.querySelectorAll(".btn-apply-card, [data-field='applyBtn']").forEach((btn) => {
+    btn.addEventListener("click", (ev) => {
       const id = btn.dataset.id;
+      if (!id) return;
       window.location.href = `apply.html?company=${id}`;
     });
   });

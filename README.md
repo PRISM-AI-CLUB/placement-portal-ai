@@ -181,11 +181,22 @@ above:
    site is live — broken logos are a good sign that fix wasn't applied yet.
 
 ## Contributing
+We welcome contributions from workshop participants. Follow this lightweight
+workflow so everyone's changes are easy to review and land cleanly.
 
-<!-- Sprint task: this section is intentionally unfinished — see
-     .github/ISSUES.md #17 "Finish the README". Replace this comment with
-     your team's real branch naming convention, commit message style, and
-     pull request checklist. -->
+- Branches: create feature branches from `main` named `feat/<short-desc>`
+   or bugfix branches named `fix/<short-desc>`.
+- Commits: write concise imperative messages, e.g. `fix(companies): attach
+   bookmark handlers` or `feat(search): implement term matching`.
+- Pull requests: open a PR from your branch to `main`; include a short
+   description of the change, reference related issue numbers, and add
+   screenshots or steps to reproduce when relevant.
+- Review checklist (before requesting a review):
+   - Runs locally using `python3 -m http.server 8080` and basic flows work.
+   - No console errors in the browser.
+   - New UI elements have accessible labels (`aria-*`) where appropriate.
+   - Tests or manual verification steps added to the PR description.
 
-_This section is part of the workshop — fill it in as one of your sprint
-tasks once you've agreed on a workflow as a team._
+If you're teaching this as part of the workshop, use the issues in
+`.github/ISSUES.md` as starter tasks and assign them to students. Thank you
+for contributing!

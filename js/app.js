@@ -24,8 +24,10 @@ document.addEventListener("DOMContentLoaded", () => {
  * on small screens. Fix the selector so it matches the real button.
  */
 function initMobileNav() {
-  const toggleBtn = document.querySelector(".nav-toggle");
-  const navLinks = document.querySelector(".nav-links");
+  // The markup uses `.navbar-toggle` for the button and `#navLinks` or
+  // `.nav-links` for the nav; be permissive in selecting them.
+  const toggleBtn = document.querySelector(".navbar-toggle") || document.querySelector(".nav-toggle");
+  const navLinks = document.querySelector(".nav-links") || document.getElementById("navLinks");
 
   if (!toggleBtn || !navLinks) return;
 
@@ -107,9 +109,17 @@ function initStatCounters() {
 function initFaqAccordion() {
   const items = document.querySelectorAll(".faq-item");
   if (!items.length) return;
-
-  // TODO: for each item, find its ".faq-question" button and add a
-  // click listener that toggles item.dataset.open.
+  items.forEach((item) => {
+    const btn = item.querySelector(".faq-question");
+    if (!btn) return;
+    btn.addEventListener("click", () => {
+      const isOpen = item.getAttribute("data-open") === "true";
+      // Close others
+      items.forEach((it) => it.setAttribute("data-open", "false"));
+      // Toggle this one
+      item.setAttribute("data-open", String(!isOpen));
+    });
+  });
 }
 
 /**
@@ -120,5 +130,15 @@ function initFaqAccordion() {
  * good starting point — ask Copilot to adapt it.
  */
 function initScrollReveal() {
-  // TODO: implement scroll-triggered reveal animation.
+  const reveals = document.querySelectorAll(".reveal");
+  if (!reveals.length) return;
+  const obs = new IntersectionObserver((entries, o) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("reveal-visible");
+        o.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach((r) => obs.observe(r));
 }

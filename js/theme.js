@@ -51,3 +51,16 @@ applyTheme(getPreferredTheme());
 // It should read the current data-theme value off <html>, flip it,
 // call applyTheme() with the new value, and persist it to
 // localStorage under THEME_STORAGE_KEY so it survives a refresh.
+function toggleTheme() {
+  const current = document.documentElement.getAttribute("data-theme") || getPreferredTheme();
+  const next = current === "dark" ? "light" : "dark";
+  applyTheme(next);
+  try {
+    localStorage.setItem(THEME_STORAGE_KEY, next);
+  } catch (err) {
+    // ignore storage errors
+  }
+}
+
+// Expose globally for inline onclick handlers in the markup
+window.toggleTheme = toggleTheme;

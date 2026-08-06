@@ -19,7 +19,8 @@
  * @param {"success"|"error"|"info"} [type="info"]
  */
 function showToast(message, type = "info") {
-  const container = document.getElementById("toast-container");
+  const container = document.getElementById("toastContainer") || document.getElementById("toast-container");
+  if (!container) return;
 
   const toast = document.createElement("div");
   toast.className = `toast ${type}`;

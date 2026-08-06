@@ -58,7 +58,13 @@ function runSearch(term) {
  * no effect on the grid.
  */
 function matchesSearchTerm(company, term) {
-  return true;
+  if (!term) return true;
+  const q = String(term).trim().toLowerCase();
+  if (!q) return true;
+  const name = (company.name || "").toLowerCase();
+  const role = (company.role || "").toLowerCase();
+  const location = (company.location || "").toLowerCase();
+  return name.includes(q) || role.includes(q) || location.includes(q);
 }
 
 /**
@@ -70,7 +76,18 @@ function matchesSearchTerm(company, term) {
  * Should be `document.querySelectorAll(".company-card")`.
  */
 function highlightMatchingCards(term) {
-  const card = document.querySelector(".company-card");
-  if (!card || !term) return;
-  card.style.borderColor = "var(--color-gold)";
+  if (!term) return;
+  const q = String(term).trim().toLowerCase();
+  if (!q) return;
+  const cards = document.querySelectorAll(".company-card");
+  cards.forEach((card) => {
+    const text = card.textContent.toLowerCase();
+    if (text.includes(q)) {
+      card.style.borderColor = "var(--color-gold)";
+      card.classList.add("search-match");
+    } else {
+      card.style.borderColor = "";
+      card.classList.remove("search-match");
+    }
+  });
 }

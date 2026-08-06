@@ -68,7 +68,7 @@ function renderStats(student) {
   row.innerHTML = stats
     .map(
       (s) => `
-      <div class="stat-card">
+      <div class="stats-card">
         <div class="value">${s.value}</div>
         <div class="label">${s.label}</div>
       </div>`

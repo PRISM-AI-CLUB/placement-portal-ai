@@ -139,10 +139,8 @@ function renderCertificates(student) {
 function initEditToggle() {
   const editBtn = document.getElementById("editProfileBtn");
   if (!editBtn) return;
-
-  // Bug: should listen for "click", not "mouseenter" — see the note
-  // at the top of this file.
-  editBtn.addEventListener("mouseenter", () => {
+  // Listen for click to toggle editing mode (not mouseenter).
+  editBtn.addEventListener("click", () => {
     document.body.classList.toggle("editing");
     const isEditing = document.body.classList.contains("editing");
     editBtn.textContent = isEditing ? "Done editing" : "Edit profile";

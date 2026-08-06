@@ -30,9 +30,9 @@
       </nav>
       <div class="nav-actions">
         <button class="icon-btn" id="themeToggle" onclick="toggleTheme()" aria-pressed="false" aria-label="Toggle dark mode">🌙</button>
-        <button class="icon-btn">🔔</button>
+        <button class="icon-btn" aria-label="Open notifications">🔔</button>
         <a href="apply.html" class="btn btn-primary">Apply Now</a>
-        <button class="navbar-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <button class="navbar-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks" aria-haspopup="true">
           <span></span>
         </button>
       </div>
@@ -47,9 +47,8 @@
           <h2 id="sidebarName">Loading dashboard…</h2>
         </div>
 
-        <!-- Bug: markup uses "stat-card" but dashboard.css styles
-             ".stats-card" — see README > Known Bugs > Incorrect CSS Class -->
-        <div class="stats-card-row" id="statsRow"></div>
+           <!-- Stats row — CSS expects the class name `stats-card` on each tile; leave container id as-is -->
+           <div class="stats-card-row" id="statsRow"></div>
 
         <div class="dashboard-layout">
           <aside class="dashboard-sidebar">
